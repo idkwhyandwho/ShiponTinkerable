@@ -14,7 +14,7 @@ The "tinkerable" philosophy means you are in control. You should be able to easi
 The project is organized as follows:
 
 - `src/`: Contains the core source code for the agent.
-  - `agent.py`: The main `Agent` class.
+  - `agent.py`: Contains the agent's tools, like the `GreeterTool`.
 - `config/`: Contains configuration files.
   - `settings.yaml`: A user-friendly file for customizing the agent's properties.
 - `examples/`: Contains example scripts showing how to use the agent.
@@ -72,5 +72,31 @@ Run `python examples/run_agent.py` again to see your changes reflected.
 
 This is just the beginning! Here are some ideas for extending this agent:
 - Add more properties to the `config/settings.yaml` file.
-- Add new methods to the `Agent` class in `src/agent.py`.
-- Create new example scripts to showcase different agent behaviors.
+- Add new methods to the `GreeterTool` in `src/agent.py`.
+- Create new tools for the agent to use.
+- Implement a full ADK workflow with a language model in `examples/run_adk_agent.py`.
+
+## Running the ADK Agent
+
+This project now includes a second example that uses the Google Agent Development Kit (ADK) to run the agent. This is a more advanced setup that allows for more complex workflows and integration with language models.
+
+### Prerequisites for ADK
+
+- The same prerequisites as the simple agent.
+- The `google-adk` package will be installed with the other requirements.
+
+### Running the ADK Agent
+
+To run the ADK agent, execute the `run_adk_agent.py` script:
+
+```bash
+python examples/run_adk_agent.py
+```
+
+You should see output like this:
+```
+Directly calling the tool's greet() method:
+[MyTinkerableAgent] Hello from my custom agent!
+```
+
+**Note:** This example currently calls the agent's tool directly because it does not have a configured Language Model (LLM). In a real-world scenario, you would configure an LLM in the script to enable full agentic behavior.

@@ -6,7 +6,7 @@ import sys
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(project_root)
 
-from src.agent import Agent
+from src.agent import GreeterTool
 
 def main():
     """
@@ -21,16 +21,16 @@ def main():
 
     # Load configuration from YAML file
     if os.path.exists(config_path):
+        yaml = YAML(typ='safe')
         with open(config_path, 'r') as f:
-            yaml = YAML(typ='safe')
             config = yaml.load(f)
             if config and 'agent' in config:
                 agent_config = config['agent']
                 agent_name = agent_config.get('name', agent_name)
                 agent_greeting = agent_config.get('greeting_message', agent_greeting)
 
-    # Create an agent instance with the loaded settings
-    agent = Agent(name=agent_name, greeting_message=agent_greeting)
+    # Create a tool instance with the loaded settings
+    agent = GreeterTool(name=agent_name, greeting_message=agent_greeting)
 
     # Use the agent to get a greeting
     greeting = agent.greet()
